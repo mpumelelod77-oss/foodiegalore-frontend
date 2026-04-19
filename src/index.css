@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FoodieGalore design system — warm coral & soft beige */
+
+@layer base {
+  :root {
+    --background: 18 100% 97%;
+    --foreground: 18 35% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 18 35% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 18 35% 18%;
+
+    --primary: 9 100% 67%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 14 100% 72%;
+
+    --secondary: 24 60% 94%;
+    --secondary-foreground: 18 35% 18%;
+
+    --muted: 24 40% 92%;
+    --muted-foreground: 18 15% 45%;
+
+    --accent: 14 100% 92%;
+    --accent-foreground: 9 80% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 18 30% 88%;
+    --input: 18 30% 88%;
+    --ring: 9 100% 67%;
+
+    --radius: 1rem;
+
+    --gradient-warm: linear-gradient(135deg, hsl(9 100% 67%), hsl(14 100% 72%));
+    --gradient-soft: linear-gradient(180deg, hsl(18 100% 97%), hsl(24 80% 94%));
+    --shadow-soft: 0 8px 24px -8px hsl(9 80% 50% / 0.18);
+    --shadow-card: 0 4px 16px -4px hsl(18 50% 30% / 0.1);
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 18 30% 10%;
+    --foreground: 18 100% 97%;
+    --card: 18 30% 14%;
+    --card-foreground: 18 100% 97%;
+    --popover: 18 30% 14%;
+    --popover-foreground: 18 100% 97%;
+    --primary: 9 100% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 18 20% 20%;
+    --secondary-foreground: 18 100% 97%;
+    --muted: 18 20% 20%;
+    --muted-foreground: 18 15% 65%;
+    --accent: 18 20% 20%;
+    --accent-foreground: 18 100% 97%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 18 20% 22%;
+    --input: 18 20% 22%;
+    --ring: 9 100% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+  .bg-gradient-soft {
+    background: var(--gradient-soft);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.dot-loader > span {
+  animation: bounce-dot 1.4s infinite ease-in-out both;
+}
+.dot-loader > span:nth-child(1) { animation-delay: -0.32s; }
+.dot-loader > span:nth-child(2) { animation-delay: -0.16s; }
